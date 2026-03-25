@@ -41,7 +41,7 @@
       <PreprocessorDefinitions>_DEBUG;HOOKCORE_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -58,7 +58,7 @@
       <PreprocessorDefinitions>NDEBUG;HOOKCORE_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -69,21 +69,23 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="src\HookCore.cpp" />
-    <ClCompile Include="src\PatternScanner.cpp" />
-    <ClCompile Include="src\TrampolineHook.cpp" />
-    <ClCompile Include="src\HookManager.cpp" />
-    <ClCompile Include="src\MemoryProtection.cpp" />
-    <ClCompile Include="src\MinHookHook.cpp" />
+    <ClCompile Include="$(ProjectDir)src\HookCore.cpp" />
+    <ClCompile Include="$(ProjectDir)src\PatternScanner.cpp" />
+    <ClCompile Include="$(ProjectDir)src\TrampolineHook.cpp" />
+    <ClCompile Include="$(ProjectDir)src\HookManager.cpp" />
+    <ClCompile Include="$(ProjectDir)src\MemoryProtection.cpp" />
+    <ClCompile Include="$(ProjectDir)src\MinHookHook.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="include\HookCore.h" />
-    <ClInclude Include="include\PatternScanner.h" />
-    <ClInclude Include="include\TrampolineHook.h" />
-    <ClInclude Include="include\HookManager.h" />
-    <ClInclude Include="include\MemoryProtection.h" />
-    <ClInclude Include="include\HookTypes.h" />
-    <ClInclude Include="include\MinHookHook.h" />
+    <ClInclude Include="$(ProjectDir)include\HookCore.h" />
+    <ClInclude Include="$(ProjectDir)include\PatternScanner.h" />
+    <ClInclude Include="$(ProjectDir)include\TrampolineHook.h" />
+    <ClInclude Include="$(ProjectDir)include\HookManager.h" />
+    <ClInclude Include="$(ProjectDir)include\MemoryProtection.h" />
+    <ClInclude Include="$(ProjectDir)include\HookTypes.h" />
+    <ClInclude Include="$(ProjectDir)include\MinHookHook.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
 </Project>

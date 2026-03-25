@@ -1,20 +1,33 @@
 #pragma once
 
-#include "CheatModule.h"
+#include <windows.h>
 #include <functional>
 
 namespace CheatModule {
 
 // Input Handler - обработка горячих клавиш
-class InputHandlerImpl {
+class InputHandler {
 public:
     using KeyCallback = std::function<void()>;
     
-    static void registerHotkey(BYTE keyCode, KeyCallback callback);
-    static void unregisterHotkey(BYTE keyCode);
-    static void processKey(BYTE keyCode, bool isPressed);
-    static bool isEnabled();
-    static void setEnabled(bool enabled);
+    static InputHandler& getInstance();
+    
+    bool initialize();
+    void shutdown();
+    void processInput();
+    
+    void registerHotkey(BYTE keyCode, KeyCallback callback);
+    void unregisterHotkey(BYTE keyCode);
+    
+    bool isEnabled() const { return enabled_; }
+
+private:
+    InputHandler() = default;
+    ~InputHandler() = default;
+    
+    bool enabled_ = false;
+    bool keyStates[256] = {false};
+    KeyCallback hotkeyCallbacks[256];
 };
 
 } // namespace CheatModule

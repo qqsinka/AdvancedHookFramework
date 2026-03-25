@@ -67,15 +67,16 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="src\main.cpp" />
-    <ClCompile Include="src\Engine.cpp" />
-    <ClCompile Include="src\Entity.cpp" />
-    <ClCompile Include="src\Components.cpp" />
+    <ClCompile Include="$(ProjectDir)src\Engine.cpp" />
+    <ClCompile Include="$(ProjectDir)src\Entity.cpp" />
+    <ClCompile Include="$(ProjectDir)src\Components.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="include\Engine.h" />
-    <ClInclude Include="include\Entity.h" />
-    <ClInclude Include="include\Components.h" />
+    <ClInclude Include="$(ProjectDir)include\Engine.h" />
+    <ClInclude Include="$(ProjectDir)include\Entity.h" />
+    <ClInclude Include="$(ProjectDir)include\Components.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
 </Project>

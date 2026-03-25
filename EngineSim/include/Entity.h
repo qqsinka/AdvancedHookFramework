@@ -44,6 +44,9 @@ public:
     // Обновление всех компонентов
     void update(float deltaTime);
 
+    // EntityManager должен иметь доступ к components_
+    friend class EntityManager;
+
 private:
     template<typename T>
     static ComponentType getComponentType() {

@@ -7,7 +7,12 @@
       "Bash(findstr *)",
       "Bash(git init)",
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(git remote *)",
+      "Bash(git push *)",
+      "Bash(\"c:\\program files (x86)\\microsoft visual studio\\2022\\buildtools\\msbuild\\current\\bin\\amd64\\msbuild.exe\" *)",
+      "Bash(timeout *)",
+      "Bash(enginesim.exe)"
     ]
   }
 }

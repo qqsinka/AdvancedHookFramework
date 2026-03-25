@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <memory>
 #include <array>
+#include <string>
 
 namespace HookCore {
 
@@ -27,9 +28,13 @@ enum class HookStatus {
 // Результат установки хука
 struct HookResult {
     HookStatus status = HookStatus::Error;
-    std::string errorMessage;
+    std::string errorMessage;  // Сообщение об ошибке
+
+    bool isSuccess() const { 
+        return status == HookStatus::Installed || status == HookStatus::Enabled; 
+    }
     
-    bool isSuccess() const { return status == HookStatus::Installed || status == HookStatus::Enabled; }
+    bool isOk() const { return isSuccess(); }
 };
 
 // Trampoline Hook - с сохранением оригинальной функциональности

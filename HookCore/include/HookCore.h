@@ -3,6 +3,8 @@
 // HookCore - ядро системы хуков
 // Версия 1.0
 
+#include <windows.h>
+#include <string>
 #include "PatternScanner.h"
 #include "MemoryProtection.h"
 #include "TrampolineHook.h"

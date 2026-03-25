@@ -2,8 +2,6 @@
 #include <TlHelp32.h>
 #include <iostream>
 
-#pragma comment(lib, "tlhelp32.lib")
-
 namespace Injector {
 
 // ==================== DLLInjector ====================

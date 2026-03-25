@@ -84,20 +84,20 @@ int main(int argc, char* argv[]) {
     
     std::wstring processName = std::wstring(argv[1 + argOffset], argv[1 + argOffset] + strlen(argv[1 + argOffset]));
     std::wstring dllPath = std::wstring(argv[2 + argOffset], argv[2 + argOffset] + strlen(argv[2 + argOffset]));
-    
+
     // Получаем полный путь к DLL
     dllPath = Utils::getFullPath(dllPath);
-    
+
     std::cout << "Параметры:\n";
     std::cout << "  Процесс: " << argv[1 + argOffset] << "\n";
-    std::cout << "  DLL: " << dllPath.begin() << std::endl;
+    std::wcout << L"  DLL: " << dllPath << L"\n";
     std::cout << "  Ожидание: " << (waitForProcess ? "да" : "нет") << "\n";
     std::cout << "\n";
-    
+
     // Проверяем существование DLL
     if (!Utils::fileExists(dllPath)) {
         std::cerr << "Ошибка: DLL файл не найден\n";
-        std::cerr << "Путь: " << dllPath.begin() << std::endl;
+        std::wcerr << L"Путь: " << dllPath << L"\n";
         return 1;
     }
     

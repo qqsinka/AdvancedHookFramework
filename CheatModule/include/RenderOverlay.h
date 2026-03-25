@@ -1,19 +1,35 @@
 #pragma once
 
-#include "CheatModule.h"
-#include <vector>
+#include <windows.h>
 #include <string>
+#include <vector>
 
 namespace CheatModule {
 
-// Render Overlay - отображение текста поверх игры
-class RenderOverlayImpl {
+// Render Overlay - отображение текста
+class RenderOverlay {
 public:
-    static void addLine(const std::string& text);
-    static void clearLines();
-    static const std::vector<std::string>& getLines();
-    static bool isEnabled();
-    static void setEnabled(bool enabled);
+    static RenderOverlay& getInstance();
+    
+    bool initialize();
+    void shutdown();
+    bool enable();
+    bool disable();
+    bool toggle();
+    bool isEnabled() const { return enabled_; }
+    void setEnabled(bool enabled) { enabled_ = enabled; }
+    
+    void addLine(const std::string& text);
+    void clearLines();
+    const std::vector<std::string>& getLines() const { return lines_; }
+
+private:
+    RenderOverlay() = default;
+    ~RenderOverlay() = default;
+    
+    bool enabled_ = false;
+    bool initialized_ = false;
+    std::vector<std::string> lines_;
 };
 
 } // namespace CheatModule

@@ -1,30 +1,33 @@
 #pragma once
 
-#include "CheatModule.h"
+#include <windows.h>
+#include <string>
 
 namespace CheatModule {
 
-// Отдельные заголовки для каждого чита
-
 // God Mode - бессмертие
-class GodModeImpl {
+class GodMode {
 public:
-    static bool isEnabled();
-    static void setEnabled(bool enabled);
-};
+    static GodMode& getInstance();
+    
+    bool initialize();
+    void shutdown();
+    bool enable();
+    bool disable();
+    bool toggle();
+    bool isEnabled() const { return enabled_; }
+    void setEnabled(bool enabled) { enabled_ = enabled; }
+    
+    // Hook функция
+    static bool __fastcall ApplyDamage_Hook(void* entity, float amount);
 
-// Speed Hack - ускорение
-class SpeedHackImpl {
-public:
-    static float getMultiplier();
-    static void setMultiplier(float multiplier);
-};
-
-// Render Overlay - отображение текста
-class RenderOverlayImpl {
-public:
-    static void addLine(const char* text);
-    static void render();
+private:
+    GodMode() = default;
+    ~GodMode() = default;
+    
+    bool enabled_ = false;
+    bool initialized_ = false;
+    void* originalApplyDamage_ = nullptr;
 };
 
 } // namespace CheatModule

@@ -2,16 +2,6 @@
 
 namespace CheatModule {
 
-bool GodModeImpl::isEnabled() {
-    return GodMode::getInstance().isEnabled();
-}
-
-void GodModeImpl::setEnabled(bool enabled) {
-    if (enabled) {
-        GodMode::getInstance().enable();
-    } else {
-        GodMode::getInstance().disable();
-    }
-}
+// Пустой файл - вся реализация в CheatModule.cpp
 
 } // namespace CheatModule

@@ -1,5 +1,6 @@
 #include "MemoryProtection.h"
 #include <iostream>
+#include <vector>
 
 namespace HookCore {
 
