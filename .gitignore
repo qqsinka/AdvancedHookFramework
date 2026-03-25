@@ -1,0 +1,49 @@
+# Build
+build/
+Debug/
+Release/
+x64/
+x86/
+
+# Visual Studio проекты и решения (опционально - можно закоммитить)
+# *.sln
+# *.vcxproj*
+*.opensdf
+*.sdf
+*.ipch
+*.pch
+*.ipdb
+*.tlog
+*.lastbuildstate
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+Makefile
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Output
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+
+# Logs
+*.log
+
+# Temp
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
